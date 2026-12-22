@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>National Telecommunication Institute (NTI), Egypt</title>
+  <link rel="stylesheet" href="complete_nti_official.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand-logo">
+        <span class="brand-mark"></span>
+        <span>NTI Egypt</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#stories">Stories</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      
+        <div id="nav-auth-guest" class="nav-auth">
+          <button class="btn-outline" id="open-login-btn">Sign In</button>
+          <button class="btn-primary" id="open-register-btn">Register</button>
+        </div>
+        <div id="nav-auth-user" class="nav-auth hidden">
+          <span id="nav-user-name" class="user-pill"></span>
+          <button class="btn-outline" id="open-dashboard-btn">Dashboard</button>
+          <button class="btn-danger" id="logout-btn">Logout</button>
+        </div>
+    </div>
+  </header>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Public Landing View -->
+  <main id="public-view">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill-tag">Official Portal Demo • Interactive Full-Stack</span>
+          <h1>National Telecommunication Institute (NTI), Egypt</h1>
+          <p class="hero-lead">Empowering Egypt's digital future through national ICT training programs, applied technology tracks, and career development opportunities. (Sample demonstration data for interactive preview.)</p>
+          <div class="hero-cta">
+            <a href="#programs" class="btn-primary">Explore Programs</a>
+            <button class="btn-outline" id="hero-register-btn">Create Student Account</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card"><strong>40+</strong><span>Years of ICT Excellence</span></div>
+          <div class="stat-card"><strong>25K+</strong><span>Annual Trainees</span></div>
+          <div class="stat-card"><strong>12+</strong><span>Specialized Tracks</span></div>
+          <div class="stat-card"><strong>92%</strong><span>Career Readiness</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <h2>About NTI Egypt</h2>
+        <p class="section-lead">
+          Delivering hands-on technical education, national digital initiatives, and industry-aligned
+          tracks across AI, Software Engineering, Cybersecurity, and Telecommunications.
+        </p>
+        <div class="cards-3">
+          <article class="info-card">
+            <h3>National Initiatives</h3>
+            <p>Digital Egypt Youth (DEY) and intensive scholarship tracks designed with industry partners.</p>
+          </article>
+          <article class="info-card">
+            <h3>Applied Labs &amp; Mentorship</h3>
+            <p>Practical labs, real-world capstone projects, and direct coaching from senior engineers.</p>
+          </article>
+          <article class="info-card">
+            <h3>Career Development</h3>
+            <p>Soft skills, mock interviews, CV reviews, and job fairs connecting graduates with top employers.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="programs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Training Programs &amp; Tracks</h2>
+            <p class="section-lead">Search, filter by category or track, inspect details, and apply online.</p>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <input type="search" id="search-input" placeholder="Search programs by keyword, skill, or track..." />
+          <select id="category-filter"><option value="all">All Categories</option></select>
+          <select id="track-filter"><option value="all">All Tracks</option></select>
+        </div>
+        <div id="programs-grid" class="programs-grid">
+          <p class="muted">Loading programs...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stories">
+      <div class="container">
+        <h2>Success Stories &amp; News</h2>
+        <div class="cards-3">
+          <article class="info-card">
+            <span class="tag">Announcement</span>
+            <h3>2027 Cohort Registration Now Open</h3>
+            <p>Applications are open for AI, Full-Stack Engineering, Cybersecurity, and 5G Cloud tracks.</p>
+          </article>
+          <article class="info-card">
+            <span class="tag">Alumni Story</span>
+            <h3>From Graduate to ML Engineer</h3>
+            <p>"The capstone project and lab mentorship helped me land my first production AI role within weeks."</p>
+          </article>
+          <article class="info-card">
+            <span class="tag">Career Fair</span>
+            <h3>Annual Tech Hiring Summit</h3>
+            <p>Over 60 local and regional technology companies interviewing NTI graduates in Smart Village.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>Who is eligible to apply for training programs?</summary>
+            <p>Eligibility varies by track—typically senior undergraduates and graduates in Computer Science, Engineering, or related fields.</p>
+          </details>
+          <details>
+            <summary>How do I track my application status?</summary>
+            <p>Register an account, sign in, and open your Student Dashboard to view real-time application status and notifications.</p>
+          </details>
+          <details>
+            <summary>Are programs offered online or on-campus?</summary>
+            <p>Programs are available in On-Campus (Smart Village &amp; Nasr City), Hybrid, and Online formats depending on the track.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Authenticated Student Dashboard View -->
+  <section id="dashboard-view" class="section hidden">
+    <div class="container">
+      <div class="dash-header">
+        <div>
+          <h2>Student Dashboard</h2>
+          <p class="section-lead" id="dash-welcome">Welcome back!</p>
+        </div>
+        <button class="btn-outline" id="back-to-site-btn">← Back to Public Website</button>
+      </div>
+
+      <div class="dash-grid">
+        <div class="info-card">
+          <h3>My Profile &amp; Account Settings</h3>
+          <form id="profile-form" class="stack-form">
+            <label>Full Name <input type="text" id="prof-name" required /></label>
+            <label>Email <input type="email" id="prof-email" disabled /></label>
+            <label>Phone <input type="text" id="prof-phone" placeholder="+20 10..." /></label>
+            <label>Preferred Track <input type="text" id="prof-track" /></label>
+            <label>Short Bio <textarea id="prof-bio" rows="2"></textarea></label>
+            <button type="submit" class="btn-primary">Save Profile</button>
+          </form>
+        </div>
+
+        <div class="info-card">
+          <h3>Notifications</h3>
+          <div id="notifications-list" class="notif-list"></div>
+        </div>
+      </div>
+
+      <div class="info-card" style="margin-top: 1.25rem;">
+        <h3>My Program Applications &amp; Status</h3>
+        <div id="applications-list" class="apps-list">
+          <p class="muted">You haven't submitted any applications yet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Auth Modal (Login / Register) -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="auth-modal-title">Sign In</h3>
+        <button class="close-btn" id="close-auth-modal">&times;</button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" id="tab-login">Login</button>
+        <button class="tab" id="tab-register">Register</button>
+      </div>
+
+      <form id="login-form" class="stack-form">
+        <label>Email <input type="email" id="login-email" required placeholder="student@example.com" /></label>
+        <label>Password <input type="password" id="login-password" required placeholder="••••••••" /></label>
+        <button type="submit" class="btn-primary">Sign In</button>
+      </form>
+
+      <form id="register-form" class="stack-form hidden">
+        <label>Full Name <input type="text" id="reg-name" required placeholder="Amr Hatem" /></label>
+        <label>Email <input type="email" id="reg-email" required placeholder="student@example.com" /></label>
+        <label>Password (min 6 chars) <input type="password" id="reg-password" required minlength="6" placeholder="••••••••" /></label>
+        <label>Phone <input type="text" id="reg-phone" placeholder="+20 10..." /></label>
+        <label>Track Interest
+          <select id="reg-track">
+            <option>Data &amp; AI</option>
+            <option>Web Development</option>
+            <option>Security &amp; Networks</option>
+            <option>Cloud &amp; Telecom</option>
+          </select>
+        </label>
+        <button type="submit" class="btn-primary">Create Account</button>
+      </form>
+      <p id="auth-error" class="form-error hidden"></p>
+    </div>
+  </div>
+
+  <!-- Program Details & Application Modal -->
+  <div id="program-modal" class="modal hidden">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3 id="pm-title">Program Details</h3>
+        <button class="close-btn" id="close-program-modal">&times;</button>
+      </div>
+      <div id="pm-body"></div>
+      <hr class="divider" />
+      <h4>Apply to this Program</h4>
+      <form id="apply-form" class="stack-form">
+        <input type="hidden" id="apply-program-id" />
+        <label>Education Level
+          <select id="apply-education">
+            <option>Senior Undergraduate</option>
+            <option>Bachelor's Degree</option>
+            <option>Master's / Postgraduate</option>
+          </select>
+        </label>
+        <label>Why do you want to join this program?
+          <textarea id="apply-motivation" rows="3" required minlength="10" placeholder="Share your background and goals (at least 10 characters)..."></textarea>
+        </label>
+        <button type="submit" class="btn-primary">Submit Application</button>
+      </form>
+      <p id="apply-error" class="form-error hidden"></p>
+    </div>
+  </div>
+
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div>
+        <strong>NTI Egypt</strong>
+        <p class="muted">Smart Village &amp; Nasr City, Cairo, Egypt • info@nti-demo.example</p>
+      </div>
+      <p class="muted">Generated by Dynamic DAG Multi-Agent Coding System</p>
+    </div>
+  </footer>
+
+  <script src="complete_nti_official_client.js" defer></script>
+</body>
+</html>

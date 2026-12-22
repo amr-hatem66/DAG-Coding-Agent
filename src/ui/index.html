@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic DAG Coding Agent</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <div>
+        <h1>Dynamic DAG Coding Agent</h1>
+        <p class="subtitle">Planner + Frontend, Backend, SQL Server Database &amp; QA Subagents</p>
+      </div>
+    </div>
+    <div class="header-badges">
+      <span id="sql-status-pill" class="pill pill-neutral">SQL Server: Checking...</span>
+      <span id="run-status-pill" class="pill pill-neutral">Idle</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Request Composer -->
+    <section class="card composer">
+      <div class="composer-row">
+        <textarea
+          id="request-input"
+          rows="2"
+          placeholder="Describe any software development task (e.g., Build a full-stack inventory dashboard with authentication, REST API, SQL Server schema, and tests)..."
+        ></textarea>
+        <div class="composer-actions">
+          <button id="run-btn" class="btn-primary">Plan &amp; Execute DAG</button>
+          <label class="checkbox-inline" title="Simulate a failure on V1 to see RecoveryController trigger DAG V2">
+            <input type="checkbox" id="demo-recovery" />
+            Demo Recovery (V1 → V2)
+          </label>
+        </div>
+      </div>
+      <div class="presets">
+        <span class="presets-label">Try dynamic requests:</span>
+        <button class="chip" data-preset="Build a full-stack e-commerce dashboard with user authentication, product & order REST API, Microsoft SQL Server database migrations, and QA tests">Full-Stack + SQL Server</button>
+        <button class="chip" data-preset="Create a simple responsive pricing card UI component only">Single Agent (Frontend Only)</button>
+        <button class="chip" data-preset="Build a stateless currency converter REST API without database and add unit tests">No-DB Backend + QA</button>
+        <button class="chip" data-preset="Design a Microsoft SQL Server database schema with tables, relationships, indexes, and stored procedures for hospital patient appointments">SQL Server Schema + Procs</button>
+      </div>
+    </section>
+
+    <!-- Workflow Stepper -->
+    <section class="stepper" id="workflow-stepper">
+      <div class="step" data-step="Planning">1. Planner Analysis</div>
+      <div class="step" data-step="DAGReady">2. DAG Displayed</div>
+      <div class="step" data-step="Running">3. Parallel Execution</div>
+      <div class="step" data-step="Recovering">4. Recovery / V2</div>
+      <div class="step" data-step="Integrating">5. Integration / Merge</div>
+      <div class="step" data-step="Completed">6. QA &amp; Summary</div>
+    </section>
+
+    <!-- Main Workspace: DAG Canvas + Task Inspector -->
+    <section class="main-grid">
+      <div class="card dag-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Dynamic Execution DAG</h2>
+            <p id="dag-meta" class="muted">Submit a request to dynamically generate and validate a DAG before execution.</p>
+          </div>
+          <div id="version-tabs" class="version-tabs"></div>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+
+        <div class="legend">
+          <span class="leg"><i style="background:#38bdf8"></i>FrontendWorker</span>
+          <span class="leg"><i style="background:#a78bfa"></i>BackendWorker</span>
+          <span class="leg"><i style="background:#fbbf24"></i>DatabaseWorker (MSSQL)</span>
+          <span class="leg"><i style="background:#34d399"></i>QAWorker</span>
+        </div>
+
+        <div class="svg-scroll">
+          <svg id="dag-svg" width="800" height="320" viewBox="0 0 800 320"></svg>
+        </div>
+      </div>
+
+      <aside class="card inspector-panel">
+        <h2>Task &amp; Agent Inspector</h2>
+        <div id="task-inspector" class="inspector-body">
+          <p class="muted">Click any node in the DAG to inspect its specification, dependencies, status, and output.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Bottom Grid: Live Log & Recovery + Final Summary -->
+    <section class="bottom-grid">
+      <div class="card">
+        <h2>Live Execution &amp; Recovery Events</h2>
+        <div id="event-log" class="event-log"></div>
+      </div>
+
+      <div class="card">
+        <h2>Integration &amp; Final Report</h2>
+        <div id="summary-panel" class="summary-panel">
+          <p class="muted">Final execution summary, integrated files, merge conflicts, and QA results will appear here.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
